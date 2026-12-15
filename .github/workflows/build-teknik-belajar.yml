@@ -1,0 +1,47 @@
+name: Build teknik belajar video
+
+on:
+  push:
+    branches: [video-teknik-belajar]
+    paths:
+      - ".github/workflows/build-teknik-belajar.yml"
+      - "dokumenter-vertikal-3d-main/dokumenter-vertikal-3d-main/skills/dokumenter-vertikal-3d/examples/teknik-belajar/**"
+      - "dokumenter-vertikal-3d-main/dokumenter-vertikal-3d-main/skills/dokumenter-vertikal-3d/scripts/build.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-html:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: video-teknik-belajar
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install free offline Indonesian TTS
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y espeak-ng
+          espeak-ng --voices=id
+      - name: Generate narration WAV
+        working-directory: dokumenter-vertikal-3d-main/dokumenter-vertikal-3d-main/skills/dokumenter-vertikal-3d/examples/teknik-belajar
+        run: espeak-ng -v id -s 155 -f narration.txt -w narration.wav
+      - name: Install project dependencies
+        working-directory: dokumenter-vertikal-3d-main/dokumenter-vertikal-3d-main/skills/dokumenter-vertikal-3d/examples/teknik-belajar
+        run: npm install
+      - name: Build self-contained HTML with audio
+        working-directory: dokumenter-vertikal-3d-main/dokumenter-vertikal-3d-main/skills/dokumenter-vertikal-3d/examples/teknik-belajar
+        run: npm run build:audio
+      - uses: actions/upload-artifact@v4
+        with:
+          name: teknik-belajar-html
+          path: dokumenter-vertikal-3d-main/dokumenter-vertikal-3d-main/skills/dokumenter-vertikal-3d/examples/teknik-belajar/Bukan-Lama-Lamaan-Tapi-Tepat-Caranya.html
+          if-no-files-found: error
+          retention-days: 7
