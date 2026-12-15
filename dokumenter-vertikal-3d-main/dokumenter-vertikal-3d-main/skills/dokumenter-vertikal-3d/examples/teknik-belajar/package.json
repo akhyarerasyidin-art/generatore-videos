@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "python3 ../../scripts/build.py . \"Bukan Lama-Lamaan Tapi Tepat Caranya\""
+    "build": "python3 ../../scripts/build.py . \"Bukan Lama-Lamaan Tapi Tepat Caranya\"",
+    "build:audio": "python3 ../../scripts/build.py . \"Bukan Lama-Lamaan Tapi Tepat Caranya\" narration.wav"
   },
   "dependencies": {
     "@fontsource/fraunces": "^5.1.1",
