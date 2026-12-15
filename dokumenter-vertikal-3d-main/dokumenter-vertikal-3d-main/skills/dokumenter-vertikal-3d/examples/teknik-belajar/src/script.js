@@ -1,0 +1,23 @@
+// VO_OFFSET and DURATION are measured on the video timeline.
+// Replace PHRASES with word-level timestamps from the final ElevenLabs transcript.
+export const VO_OFFSET = 0;
+export const DURATION = 72;
+export const PHRASES = [
+ {s:0,e:6.8,words:[{w:"Pernah",s:0,e:.35},{w:"belajar",s:.35,e:.8},{w:"berjam-jam,",s:.8,e:1.5},{w:"tetapi",s:1.5,e:1.9},{w:"saat",s:1.9,e:2.2},{w:"buku",s:2.2,e:2.55},{w:"ditutup,",s:2.55,e:3.1},{w:"semuanya",s:3.1,e:3.75},{w:"seperti",s:3.75,e:4.1},{w:"menghilang?",s:4.1,e:5.1}]},
+ {s:6.8,e:11.2,words:[{w:"Bisa",s:6.8,e:7.1},{w:"jadi",s:7.1,e:7.35},{w:"masalahnya",s:7.35,e:8.1},{w:"bukan",s:8.1,e:8.45},{w:"kurang",s:8.45,e:8.85},{w:"lama",s:8.85,e:9.2},{w:"belajar.",s:9.2,e:9.8},{w:"Melainkan",s:9.8,e:10.35},{w:"caranya.",s:10.35,e:11.1}]},
+ {s:11.2,e:23.5,words:[{w:"Pertama,",s:11.2,e:11.8},{w:"active",s:11.8,e:12.2},{w:"recall.",s:12.2,e:12.8},{w:"Setelah",s:12.8,e:13.2},{w:"membaca",s:13.2,e:13.7},{w:"satu",s:13.7,e:14},{w:"bagian,",s:14,e:14.5},{w:"tutup",s:14.5,e:14.9},{w:"buku.",s:14.9,e:15.5},{w:"Coba",s:15.5,e:15.9},{w:"tulis",s:15.9,e:16.3},{w:"atau",s:16.3,e:16.6},{w:"jelaskan",s:16.6,e:17.2},{w:"kembali",s:17.2,e:17.7},{w:"apa",s:17.7,e:18},{w:"yang",s:18,e:18.2},{w:"kamu",s:18.2,e:18.5},{w:"ingat,",s:18.5,e:18.95},{w:"tanpa",s:18.95,e:19.35},{w:"melihat",s:19.35,e:19.8},{w:"catatan.",s:19.8,e:20.5},{w:"Lalu",s:20.5,e:20.8},{w:"periksa",s:20.8,e:21.3},{w:"kembali",s:21.3,e:21.8},{w:"jawabanmu.",s:21.8,e:22.8}]},
+ {s:23.5,e:34,words:[{w:"Kedua,",s:23.5,e:24},{w:"spaced",s:24,e:24.45},{w:"practice.",s:24.45,e:25.1},{w:"Jangan",s:25.1,e:25.5},{w:"menumpuk",s:25.5,e:26.1},{w:"semua",s:26.1,e:26.45},{w:"belajar",s:26.45,e:26.9},{w:"dalam",s:26.9,e:27.2},{w:"satu",s:27.2,e:27.5},{w:"malam.",s:27.5,e:28.1},{w:"Kembali",s:28.1,e:28.6},{w:"ke",s:28.6,e:28.8},{w:"materi",s:28.8,e:29.25},{w:"setelah",s:29.25,e:29.7},{w:"jeda:",s:29.7,e:30.1},{w:"besok,",s:30.1,e:30.6},{w:"tiga",s:30.6,e:30.9},{w:"hari",s:30.9,e:31.2},{w:"lagi,",s:31.2,e:31.6},{w:"lalu",s:31.6,e:31.9},{w:"seminggu",s:31.9,e:32.5},{w:"kemudian.",s:32.5,e:33.3}]},
+ {s:34,e:43,words:[{w:"Ketiga,",s:34,e:34.5},{w:"self-explanation.",s:34.5,e:35.6},{w:"Jelaskan",s:35.6,e:36.1},{w:"konsep",s:36.1,e:36.5},{w:"dengan",s:36.5,e:36.85},{w:"bahasamu",s:36.85,e:37.4},{w:"sendiri,",s:37.4,e:37.9},{w:"seolah",s:37.9,e:38.25},{w:"sedang",s:38.25,e:38.6},{w:"mengajar",s:38.6,e:39.2},{w:"teman.",s:39.2,e:39.8},{w:"Jika",s:39.8,e:40.1},{w:"masih",s:40.1,e:40.5},{w:"kabur,",s:40.5,e:41},{w:"pelajari",s:41,e:41.55},{w:"lagi",s:41.55,e:41.9},{w:"bagian",s:41.9,e:42.3},{w:"itu.",s:42.3,e:42.8}]},
+ {s:43,e:53,words:[{w:"Keempat,",s:43,e:43.55},{w:"interleaving.",s:43.55,e:44.4},{w:"Campurkan",s:44.4,e:45.1},{w:"beberapa",s:45.1,e:45.6},{w:"jenis",s:45.6,e:45.95},{w:"soal",s:45.95,e:46.3},{w:"yang",s:46.3,e:46.55},{w:"berkaitan.",s:46.55,e:47.3},{w:"Ini",s:47.3,e:47.55},{w:"melatih",s:47.55,e:48.1},{w:"kita",s:48.1,e:48.4},{w:"memilih",s:48.4,e:48.9},{w:"strategi",s:48.9,e:49.45},{w:"yang",s:49.45,e:49.7},{w:"tepat.",s:49.7,e:50.3}]},
+ {s:53,e:62,words:[{w:"Kelima,",s:53,e:53.55},{w:"latihan",s:53.55,e:54.1},{w:"soal",s:54.1,e:54.45},{w:"dengan",s:54.45,e:54.8},{w:"umpan",s:54.8,e:55.2},{w:"balik.",s:55.2,e:55.7},{w:"Kerjakan,",s:55.7,e:56.35},{w:"cek",s:56.35,e:56.65},{w:"jawaban,",s:56.65,e:57.2},{w:"pahami",s:57.2,e:57.7},{w:"kesalahan,",s:57.7,e:58.4},{w:"lalu",s:58.4,e:58.7},{w:"coba",s:58.7,e:59},{w:"lagi.",s:59,e:59.6}]},
+ {s:62,e:72,words:[{w:"Membaca",s:62,e:62.6},{w:"tetap",s:62.6,e:62.95},{w:"berguna.",s:62.95,e:63.5},{w:"Tetapi",s:63.5,e:63.9},{w:"jangan",s:63.9,e:64.3},{w:"berhenti",s:64.3,e:64.8},{w:"di",s:64.8,e:65},{w:"sana.",s:65,e:65.4},{w:"Tutup",s:65.4,e:65.8},{w:"buku,",s:65.8,e:66.2},{w:"panggil",s:66.2,e:66.65},{w:"kembali",s:66.65,e:67.1},{w:"ingatanmu,",s:67.1,e:67.8},{w:"dan",s:67.8,e:68.1},{w:"latih",s:68.1,e:68.5},{w:"lagi",s:68.5,e:68.8},{w:"dengan",s:68.8,e:69.2},{w:"jeda.",s:69.2,e:69.8}]}
+];
+export const CHAPTERS = [
+ {at:0,title:"KENAPA KITA MUDAH LUPA?",sub:"Membaca berulang bukan satu-satunya cara"},
+ {at:11.2,title:"01 · ACTIVE RECALL",sub:"Tutup buku. Ambil kembali dari ingatan."},
+ {at:23.5,title:"02 · SPACED PRACTICE",sub:"Ulangi materi dengan jeda."},
+ {at:34,title:"03 · SELF-EXPLANATION",sub:"Jelaskan dengan bahasamu sendiri."},
+ {at:43,title:"04 · INTERLEAVING",sub:"Campur jenis soal yang relevan."},
+ {at:53,title:"05 · PRACTICE TESTING",sub:"Kerjakan. Periksa. Perbaiki."},
+ {at:62,title:"BELAJAR DENGAN AKTIF",sub:"Ingat kembali. Ulangi. Pahami."}
+];
