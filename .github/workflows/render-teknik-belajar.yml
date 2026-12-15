@@ -1,0 +1,54 @@
+name: Render final teknik belajar MP4
+
+on:
+  push:
+    branches: [video-teknik-belajar]
+    paths:
+      - ".github/workflows/render-teknik-belajar.yml"
+      - "dokumenter-vertikal-3d-main/dokumenter-vertikal-3d-main/skills/dokumenter-vertikal-3d/examples/teknik-belajar/**"
+      - "dokumenter-vertikal-3d-main/dokumenter-vertikal-3d-main/skills/dokumenter-vertikal-3d/scripts/render.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-mp4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: video-teknik-belajar
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install free render and TTS tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg espeak-ng
+          python -m pip install --upgrade pip
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Generate Indonesian narration locally
+        working-directory: dokumenter-vertikal-3d-main/dokumenter-vertikal-3d-main/skills/dokumenter-vertikal-3d/examples/teknik-belajar
+        run: espeak-ng -v id -s 155 -f narration.txt -w narration.wav
+      - name: Install project dependencies
+        working-directory: dokumenter-vertikal-3d-main/dokumenter-vertikal-3d-main/skills/dokumenter-vertikal-3d/examples/teknik-belajar
+        run: npm install
+      - name: Build HTML with embedded narration
+        working-directory: dokumenter-vertikal-3d-main/dokumenter-vertikal-3d-main/skills/dokumenter-vertikal-3d/examples/teknik-belajar
+        run: npm run build:audio
+      - name: Render complete 72-second MP4
+        working-directory: dokumenter-vertikal-3d-main/dokumenter-vertikal-3d-main/skills/dokumenter-vertikal-3d/examples/teknik-belajar
+        run: |
+          python ../../scripts/render.py "Bukan Lama-Lamaan Tapi Tepat Caranya.html" narration.wav 0 0 6.8 11.2 23.5 34 43 53 62 72
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-teknik-belajar-mp4
+          path: dokumenter-vertikal-3d-main/dokumenter-vertikal-3d-main/skills/dokumenter-vertikal-3d/examples/teknik-belajar/final.mp4
+          if-no-files-found: error
+          retention-days: 7
