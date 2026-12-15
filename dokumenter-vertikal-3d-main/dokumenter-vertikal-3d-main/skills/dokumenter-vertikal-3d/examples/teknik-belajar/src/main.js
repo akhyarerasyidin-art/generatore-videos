@@ -3,7 +3,7 @@ import {Muxer,ArrayBufferTarget} from 'mp4-muxer';
 import {buildWorld} from './world.js';
 import {makeOverlay,W,H} from './overlay.js';
 import {DURATION} from './script.js';
-import '@fontsource/fraunces/latin-500.css';import '@fontsource/fraunces/latin-600.css';import '@fontsource/inter/latin-500.css';import '@fontsource/inter/latin-600.css';import '@fontsource/inter/latin-700.css';
+// Font files are embedded by scripts/build.py; no CSS imports needed here.
 const Q=new URLSearchParams(location.search),RENDER=Q.has('render'),SCALE=+(Q.get('scale')||1),RW=Math.round(W*SCALE),RH=Math.round(H*SCALE);
 const canvas=document.getElementById('c');const renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(1);renderer.setSize(RW,RH,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
