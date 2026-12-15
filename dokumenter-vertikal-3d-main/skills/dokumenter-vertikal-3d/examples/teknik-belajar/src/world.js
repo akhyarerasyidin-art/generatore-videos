@@ -19,8 +19,8 @@ export function buildWorld(scene){
  const root=group(scene);
  const floor=box(40,.3,40,'#1a2029',0,-.35,0);root.add(floor);
  // dinding ruang belajar dan jendela
- root.add(box(40,18,.35,'#202b39',0,8.5,-9));
- root.add(box(.25,18,40,'#17212c',-12,8,0));
+ root.add(box(40,18,.35,'#202b39',0,0,-9));
+ root.add(box(.25,18,40,'#17212c',-12,0,0));
  const windowFrame=group(root,-5,5,-8.7);
  windowFrame.add(box(5,.12,.15,'#c18a52',0,3,0));windowFrame.add(box(5,.12,.15,'#c18a52',0,-3,0));
  windowFrame.add(box(.12,6,.15,'#c18a52',-2.5,0,0));windowFrame.add(box(.12,6,.15,'#c18a52',2.5,0,0));
