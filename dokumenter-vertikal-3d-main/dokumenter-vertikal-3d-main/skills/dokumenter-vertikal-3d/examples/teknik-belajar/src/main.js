@@ -44,22 +44,29 @@ function renderAt(t){
 }
 window.renderAt=renderAt;window.DURATION=DURATION;
 window.ready=document.fonts.ready.then(()=>{renderAt(+(Q.get('t')||0));return true;});
-let T=0,playing=false,last=0,busy=false,vo=null;
+let T=0,playing=false,last=0,busy=false,voBuf=null,voEl=null;const O=0;
 const $=id=>document.getElementById(id),stamp=()=>{$('time').textContent=T.toFixed(1)+' / '+DURATION+' dtk';};
-async function loadVO(file){vo=new Audio(URL.createObjectURL(file));vo.preload='auto';$('status').textContent='Narasi dimuat: '+file.name;}
-function setPlay(p){playing=p;$('play').textContent=p?'Jeda':'Putar';if(vo){if(p){vo.currentTime=T;vo.play();}else vo.pause();}last=performance.now();}
-function loop(now){requestAnimationFrame(loop);if(!playing||busy)return;T+=Math.min((now-last)/1000,.25);last=now;if(vo&&!vo.paused)T=vo.currentTime;if(T>=DURATION){T=DURATION;setPlay(false);}renderAt(T);$('seek').value=T;stamp();}
+async function loadVO(file){
+ const bytes=await file.arrayBuffer();const ac=new AudioContext();voBuf=await ac.decodeAudioData(bytes.slice(0));await ac.close();
+ if(voEl)voEl.pause();voEl=new Audio(URL.createObjectURL(file));voEl.preload='auto';
+ $('status').textContent='Narasi dimuat: '+voBuf.duration.toFixed(1)+' detik'+(Math.abs(voBuf.duration-DURATION)>1.5?' — durasi berbeda dari video, timing subtitle mungkin perlu disesuaikan.':'.');
+}
+function setPlay(p){playing=p;$('play').textContent=p?'Jeda':'Putar';if(voEl){const v=T-O;if(p&&v>=0&&v<voEl.duration){voEl.currentTime=v;voEl.play();}else voEl.pause();}last=performance.now();}
+function loop(now){requestAnimationFrame(loop);if(!playing||busy)return;T+=Math.min((now-last)/1000,.25);last=now;if(voEl){const v=T-O;if(v>=0&&v<voEl.duration){if(voEl.paused){voEl.currentTime=v;voEl.play();}else if(!voEl.seeking)T=O+voEl.currentTime;}}if(T>=DURATION){T=DURATION;setPlay(false);}renderAt(T);$('seek').value=T;stamp();}
 async function exportMP4(){
  if(busy)return;if(!('VideoEncoder'in window)){$('status').textContent='Gunakan Chrome atau Edge terbaru untuk ekspor MP4.';return;}
  setPlay(false);busy=true;$('export').disabled=true;
  try{
-  const fps=30,total=Math.round(DURATION*fps),cfgs=['avc1.64002a','avc1.4d002a','avc1.42002a'];let cfg=null;
-  for(const codec of cfgs){const c={codec,width:RW,height:RH,bitrate:12e6,framerate:fps};if((await VideoEncoder.isConfigSupported(c)).supported){cfg=c;break;}}
-  if(!cfg)throw new Error('Encoder H.264 tidak tersedia pada browser ini.');
-  const muxer=new Muxer({target:new ArrayBufferTarget(),video:{codec:'avc',width:RW,height:RH,frameRate:fps},fastStart:'in-memory'});
-  let err=null;const enc=new VideoEncoder({output:(chunk,meta)=>muxer.addVideoChunk(chunk,meta),error:e=>err=e});enc.configure(cfg);
-  for(let i=0;i<total;i++){if(err)throw err;renderAt(i/fps);const frame=new VideoFrame(canvas,{timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps)});enc.encode(frame,{keyFrame:i%60===0});frame.close();while(enc.encodeQueueSize>5)await new Promise(r=>setTimeout(r,5));if(i%30===0){$('status').textContent='Merender '+Math.round(i/total*100)+'% — jangan tutup tab.';await new Promise(r=>setTimeout(r,0));}}
-  await enc.flush();if(err)throw err;muxer.finalize();const url=URL.createObjectURL(new Blob([muxer.target.buffer],{type:'video/mp4'}));const a=document.createElement('a');a.href=url;a.download='Bukan-Lama-Lamaan-Tapi-Tepat-Caranya.mp4';a.click();$('status').textContent='Render selesai. Video MP4 berhasil dibuat (tanpa narasi tertanam).';
+  const fps=30,total=Math.round(DURATION*fps);let vcfg=null,vName='avc';
+  for(const codec of ['avc1.640032','avc1.64002a','avc1.4d002a','avc1.42002a']){const c={codec,width:RW,height:RH,bitrate:12e6,framerate:fps};if((await VideoEncoder.isConfigSupported(c)).supported){vcfg=c;break;}}
+  if(!vcfg){const c={codec:'vp09.00.40.08',width:RW,height:RH,bitrate:12e6,framerate:fps};if((await VideoEncoder.isConfigSupported(c)).supported){vcfg=c;vName='vp9';}}
+  if(!vcfg)throw new Error('Encoder video tidak tersedia di browser ini.');
+  let acfg=null,aName='aac';if(voBuf&&'AudioEncoder'in window){for(const [codec,name] of [['mp4a.40.2','aac'],['opus','opus']]){const c={codec,sampleRate:48000,numberOfChannels:2,bitrate:192000};if((await AudioEncoder.isConfigSupported(c)).supported){acfg=c;aName=name;break;}}}
+  const withAudio=!!acfg;const muxer=new Muxer({target:new ArrayBufferTarget(),video:{codec:vName,width:RW,height:RH,frameRate:fps},...(withAudio?{audio:{codec:aName,sampleRate:48000,numberOfChannels:2}}:{}),fastStart:'in-memory'});
+  let err=null;const ve=new VideoEncoder({output:(c,m)=>muxer.addVideoChunk(c,m),error:e=>err=e});ve.configure(vcfg);
+  if(withAudio){const off=new OfflineAudioContext(2,Math.ceil(DURATION*48000),48000),source=off.createBufferSource();source.buffer=voBuf;source.connect(off.destination);source.start(O);const mix=await off.startRendering();const ae=new AudioEncoder({output:(c,m)=>muxer.addAudioChunk(c,m),error:e=>err=e});ae.configure(acfg);for(let i=0;i<mix.length;i+=4800){const n=Math.min(4800,mix.length-i),data=new Float32Array(n*2);data.set(mix.getChannelData(0).subarray(i,i+n),0);data.set(mix.getChannelData(1).subarray(i,i+n),n);const ad=new AudioData({format:'f32-planar',sampleRate:48000,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(i/48000*1e6),data});ae.encode(ad);ad.close();}await ae.flush();}
+  for(let i=0;i<total;i++){if(err)throw err;renderAt(i/fps);const frame=new VideoFrame(canvas,{timestamp:Math.round(i*1e6/fps),duration:Math.round(1e6/fps)});ve.encode(frame,{keyFrame:i%60===0});frame.close();while(ve.encodeQueueSize>5)await new Promise(r=>setTimeout(r,5));if(i%30===0){$('status').textContent='Merender '+Math.round(i/total*100)+'% — jangan tutup tab.';await new Promise(r=>setTimeout(r,0));}}
+  await ve.flush();if(err)throw err;muxer.finalize();const url=URL.createObjectURL(new Blob([muxer.target.buffer],{type:'video/mp4'}));const a=document.createElement('a');a.href=url;a.download='Bukan-Lama-Lamaan-Tapi-Tepat-Caranya.mp4';a.click();$('status').textContent='Render selesai. MP4 '+(withAudio?'dengan narasi.':'tanpa audio (browser tidak mendukung AudioEncoder).');
  }catch(e){$('status').textContent='Ekspor gagal: '+e.message;}busy=false;$('export').disabled=false;
 }
-if(!RENDER){$('play').onclick=()=>{if(T>=DURATION)T=0;setPlay(!playing);};$('seek').max=DURATION;$('seek').oninput=e=>{T=+e.target.value;setPlay(false);renderAt(T);stamp();};$('vo').onchange=e=>e.target.files[0]&&loadVO(e.target.files[0]);$('export').onclick=exportMP4;requestAnimationFrame(loop);stamp();}
+if(!RENDER){if(window.VO_B64){const raw=atob(window.VO_B64),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);loadVO(new File([bytes],'narasi.wav',{type:'audio/wav'})).catch(()=>{$('status').textContent='Audio tertanam tidak bisa dibaca; muat audio secara manual.';});}$('play').onclick=()=>{if(T>=DURATION)T=0;setPlay(!playing);};$('seek').max=DURATION;$('seek').oninput=e=>{T=+e.target.value;setPlay(false);renderAt(T);stamp();};$('vo').onchange=e=>e.target.files[0]&&loadVO(e.target.files[0]);$('export').onclick=exportMP4;requestAnimationFrame(loop);stamp();}
