@@ -1,0 +1,14 @@
+{
+  "name": "dokumenter-lampung-timur-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Film dokumenter sejarah tiga dimensi Lampung Timur dengan narasi bahasa Indonesia.",
+  "scripts": {
+    "build": "python3 build.py"
+  },
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "mp4-muxer": "^5.2.2",
+    "three": "^0.170.0"
+  }
+}
