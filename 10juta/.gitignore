@@ -1,0 +1,6 @@
+node_modules/
+dist/
+# hasil render uji (frame PNG, banyak & besar)
+test/r*/
+test/final/
+test/*.png
