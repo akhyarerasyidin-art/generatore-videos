@@ -133,9 +133,9 @@ export function makeOverlay() {
 
     /* ---------- S7: penutup ---------- */
     const s7a = win(t, 61.2, 66.3, 0.5, 0.5);
-    text('PILIH SATU JALAN.', W / 2, 480 + rise(t, 61.3, 0.8), { px: 76, fam: SERIF, wt: 600, a: s7a, sh: 36 });
-    text('MULAI HARI INI.', W / 2, 590 + rise(t, 61.9, 0.8), { px: 76, fam: SERIF, wt: 600, a: s7a, sh: 36 });
-    text('CATAT SETIAP RUPIAH.', W / 2, 700 + rise(t, 62.5, 0.8), { px: 76, fam: SERIF, wt: 600, c: AMB, a: s7a, sh: 36 });
+    text('PILIH SATU JALAN.', W / 2, 1290 + rise(t, 61.3, 0.8), { px: 68, fam: SERIF, wt: 600, a: s7a, sh: 36 });
+    text('MULAI HARI INI.', W / 2, 1372 + rise(t, 61.9, 0.8), { px: 68, fam: SERIF, wt: 600, a: s7a, sh: 36 });
+    text('CATAT SETIAP RUPIAH.', W / 2, 1454 + rise(t, 62.5, 0.8), { px: 68, fam: SERIF, wt: 600, c: AMB, a: s7a, sh: 36 });
     const s7b = win(t, BEAT.finale, 70.2, 0.6, 0.3);
     text('10 JUTA PERTAMA', W / 2, 1400 + rise(t, BEAT.finale, 1.0), { px: 96, fam: SERIF, wt: 600, a: s7b, sh: 44 });
     text('DIMULAI HARI INI.', W / 2, 1492 + rise(t, BEAT.finale + 0.5, 1.0), { px: 54, wt: 700, sp: 6, c: AMB, a: s7b, sh: 28 });
