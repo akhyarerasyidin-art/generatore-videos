@@ -1,0 +1,1 @@
+{"name":"sepuluh-juta-pertama","private":true,"version":"1.0.0","type":"module","dependencies":{"@fontsource/fraunces":"^6.0.1","@fontsource/inter":"^6.0.1","esbuild":"^0.28.2","mp4-muxer":"^5.2.2","three":"^0.170.0"},"devDependencies":{"@sparticuz/chromium":"^158.0.1","puppeteer-core":"^26.3.0"}}

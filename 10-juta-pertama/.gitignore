@@ -1,0 +1,8 @@
+node_modules/
+dist/
+r[0-9]*/
+p[0-9]/
+full/
+dbg_*.jpg
+dbg*.mjs
+*.log
