@@ -28,6 +28,9 @@ canvas{{display:block;width:min(96vw,calc((100vh - 140px)*.5625));aspect-ratio:9
 button{{background:#1d2733;color:#e8e2d2;border:1px solid #3c4c5e;border-radius:999px;padding:8px 16px;cursor:pointer;font:600 13px system-ui,sans-serif}}
 button:disabled{{opacity:.5}} #export{{background:#f0b45a;color:#1a1209;border-color:#f0b45a}}
 #seek{{width:min(90vw,520px);accent-color:#f0b45a}} #status{{width:100%;text-align:center;color:#9db0bf;font-size:12px}}
+#result{{display:none;flex-direction:column;align-items:center;gap:10px}}
+#outv{{width:min(78vw,300px);border-radius:12px;box-shadow:0 10px 40px #000;background:#000}}
+#outa{{background:#f0b45a;color:#1a1209;border-radius:999px;padding:10px 22px;font:700 14px system-ui,sans-serif;text-decoration:none}}
 body.render{{padding:0;background:#000;display:block}} body.render #ui{{display:none}} body.render canvas{{width:1080px;height:1920px;border-radius:0}}
 </style></head><body>
 <canvas id="c" width="1080" height="1920"></canvas>
@@ -36,6 +39,7 @@ body.render{{padding:0;background:#000;display:block}} body.render #ui{{display:
 <button id="play">Putar</button>
 <button id="export">Ekspor MP4 1080x1920 (tanpa suara)</button><span id="time"></span>
 <div id="status">Video visual saja (tanpa suara/teks di dalam frame). Ekspor menghasilkan MP4 bisu siap narasi manual.</div>
+<div id="result"><video id="outv" controls playsinline></video><a id="outa" href="#">Unduh MP4</a></div>
 </div>
 <script>{js}</script>
 </body></html>"""

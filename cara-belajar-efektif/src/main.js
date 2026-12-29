@@ -238,12 +238,12 @@ async function exportMP4() {
     const fps = 30, dur = Math.min(DURATION, +(Q.get('limit') || DURATION)), total = Math.round(dur * fps);
     let vcfg = null;
     for (const codec of ['avc1.640032', 'avc1.64002a', 'avc1.4d002a', 'avc1.42002a']) {
-      const c = { codec, width: RW, height: RH, bitrate: 16e6, framerate: fps };
+      const c = { codec, width: RW, height: RH, bitrate: (+(Q.get('bitrate') ?? 16)) * 1e6, framerate: fps };
       if ((await VideoEncoder.isConfigSupported(c)).supported) { vcfg = c; break; }
     }
     let vName = 'avc';
     if (!vcfg) {
-      const c = { codec: 'vp09.00.40.08', width: RW, height: RH, bitrate: 16e6, framerate: fps };
+      const c = { codec: 'vp09.00.40.08', width: RW, height: RH, bitrate: (+(Q.get('bitrate') ?? 16)) * 1e6, framerate: fps };
       if ((await VideoEncoder.isConfigSupported(c)).supported) { vcfg = c; vName = 'vp9'; }
     }
     if (!vcfg) throw new Error('Encoder video tidak tersedia di browser ini.');
@@ -260,7 +260,17 @@ async function exportMP4() {
     }
     await ve.flush(); if (err) throw err; muxer.finalize();
     const url = URL.createObjectURL(new Blob([muxer.target.buffer], { type: 'video/mp4' }));
-    const a = Object.assign(document.createElement('a'), { href: url, download: '5-Cara-Belajar-Efektif-Visual-1080x1920.mp4' }); a.click();
+    const fname = '5-Cara-Belajar-Efektif-Visual-1080x1920.mp4';
+    const a = Object.assign(document.createElement('a'), { href: url, download: fname });
+    document.body.appendChild(a); a.click(); a.remove();
+    // Bila browser/pratinjau memblokir unduhan otomatis, video tetap tampil di bawah:
+    // putar lalu simpan lewat menu video, atau klik tombol Unduh MP4 secara manual.
+    const box = $('result');
+    if (box) {
+      box.style.display = 'flex';
+      const v = $('outv'); v.src = url; v.load();
+      const a2 = $('outa'); a2.href = url; a2.setAttribute('download', fname);
+    }
     $('status').textContent = `Selesai: MP4 ${RW}×${RH}, 30 fps, tanpa suara — silakan tambahkan narasi manual Anda.`;
   } catch (e) { $('status').textContent = 'Ekspor gagal: ' + e.message; }
   busy = false; $('export').disabled = false;
