@@ -1,0 +1,23 @@
+import chromium from '@sparticuz/chromium';
+import puppeteer from 'puppeteer-core';
+import fs from 'node:fs';
+const file = process.argv[2];
+const exec = await chromium.executablePath();
+const browser = await puppeteer.launch({ executablePath: exec, args: [...chromium.args, '--no-sandbox'], headless: true });
+const page = await browser.newPage();
+await page.setViewport({ width: 540, height: 960 });
+await page.goto('file:///home/user/generatore-videos/cara-belajar-efektif/' + file.replace(/ /g, '%20'));
+const info = await page.evaluate(async () => {
+  const v = document.querySelector('video');
+  await new Promise(r => { v.onloadedmetadata = r; setTimeout(r, 15000); });
+  const meta = { duration: v.duration, w: v.videoWidth, h: v.videoHeight, err: v.error?.message || null };
+  v.currentTime = 60;
+  await new Promise(r => { v.onseeked = r; setTimeout(r, 8000); });
+  v.pause();
+  return meta;
+});
+console.log('meta:', JSON.stringify(info));
+const shot = await page.screenshot({ type: 'jpeg', quality: 85 });
+fs.writeFileSync('frames/verify-60s.jpg', shot);
+console.log('screenshot saved', shot.length);
+await browser.close();
