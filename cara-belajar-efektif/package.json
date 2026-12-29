@@ -1,0 +1,13 @@
+{
+  "name": "cara-belajar-efektif-visual",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 build.py . \"5 Cara Belajar Efektif - Visual\""
+  },
+  "dependencies": {
+    "three": "0.170.0",
+    "esbuild": "^0.25.0",
+    "mp4-muxer": "5.2.1"
+  }
+}
